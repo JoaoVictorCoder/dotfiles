@@ -1,0 +1,222 @@
+* {
+    font-family: FontAwesome, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+}
+
+window#waybar {
+    /* Fundo Acrílico (Aero) */
+    margin: 8px;
+    background-color: rgba(28, 28, 28, 0.85);
+    color: #FFFFFF;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+
+window#waybar.hidden {
+    opacity: 0.1;
+}
+
+button {
+    box-shadow: none;
+    border-radius: 8px;
+    padding: 0;
+    margin: 0 2px;
+}
+
+button:hover {
+    background: inherit;
+}
+
+/* --- Módulos Gerais (Base) --- */
+
+#clock,
+#battery,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight,
+#network,
+#pulseaudio,
+#wireplumber,
+#custom-media,
+#tray,
+#mode,
+#idle_inhibitor,
+#scratchpad,
+#power-profiles-daemon,
+#mpd {
+    padding: 4px 12px;
+    color: #FFFFFF;
+
+    /* Fundo base transparente para a maioria, será sobrescrito abaixo */
+    background-color: transparent;
+
+    border-radius: 8px;
+    margin: 4px 2px;
+    transition: background-color 0.2s;
+    /* Adiciona transição para cores de acento */
+}
+
+#window {
+    color: #B0C4DE;
+    background-color: rgba(0, 120, 212, 0.1);
+    border-radius: 8px;
+    padding: 4px 10px;
+    margin: 4px 2px;
+}
+
+#workspaces {
+    margin: 0 6px;
+}
+
+#workspaces button {
+    padding: 4px 10px;
+    background-color: transparent;
+    color: #C0C0C0;
+    transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+#workspaces button:hover {
+    background: rgba(255, 255, 255, 0.15);
+    /* Mais opaco no hover */
+    color: #FFFFFF;
+    border-radius: 8px;
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+    background-color: #0078D4;
+    /* Azul Primário Fluent */
+    color: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 120, 212, 0.4);
+}
+
+#workspaces button.urgent {
+    background-color: #FF5722;
+    color: #FFFFFF;
+}
+
+/* --- Cores de Destaque Fluent para Módulos (com transparência) --- */
+
+#clock {
+    font-weight: bold;
+    /* Azul claro de destaque */
+    /* Cyan */
+}
+
+#cpu {
+    /* Verde de destaque para status/saúde */
+    background-color: rgba(76, 175, 80, 0.15);
+    /* Green */
+}
+
+#memory {
+    /* Roxo de destaque */
+    background-color: rgba(156, 39, 176, 0.15);
+    /* Purple */
+}
+
+#network {
+    /* Azul Principal */
+    background-color: rgba(0, 120, 212, 0.2);
+}
+
+#pulseaudio {
+    /* Amarelo/Âmbar de destaque */
+    background-color: rgba(255, 193, 7, 0.15);
+    /* Amber */
+    color: #FFFFFF;
+}
+
+#disk {
+    /* Laranja/Marrom de destaque */
+    background-color: rgba(255, 152, 0, 0.15);
+    /* Deep Orange */
+}
+
+#temperature {
+    /* Laranja fraco */
+    background-color: rgba(255, 165, 0, 0.15);
+}
+
+#backlight {
+    /* Cinza/Azul mais neutro */
+    background-color: rgba(176, 190, 197, 0.15);
+    /* Blue Grey */
+}
+
+#battery {
+    /* Verde base para bateria */
+    background-color: rgba(76, 175, 80, 0.15);
+}
+
+
+/* --- Estados Críticos/Especiais (Cores Sólidas para Alerta) --- */
+
+#pulseaudio.muted {
+    background-color: #696969;
+}
+
+#network.disconnected {
+    background-color: #D32F2F;
+    /* Vermelho */
+}
+
+#temperature.critical {
+    background-color: #FF5722;
+}
+
+#battery.charging {
+    background-color: rgba(0, 120, 212, 0.2);
+    /* Azul Acrílico no carregamento */
+}
+
+#battery.warning {
+    background-color: rgba(255, 193, 7, 0.2);
+    color: #FFFFFF;
+}
+
+@keyframes blink {
+    to {
+        background-color: #FFFFFF;
+        color: #000000;
+    }
+}
+
+#battery.critical:not(.charging) {
+    background-color: #E53935;
+    color: #FFFFFF;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#mode {
+    background-color: #0078D4;
+    color: #FFFFFF;
+    box-shadow: 0 0 5px rgba(0, 120, 212, 0.6);
+}
+
+#tray {
+    background-color: transparent;
+    border-radius: 8px;
+    margin: 4px 6px 4px 2px;
+}
+
+/* Efeito de luz (hover) em todos os módulos para simular o foco */
+#pulseaudio:hover,
+#cpu:hover,
+#memory:hover,
+#network:hover,
+#backlight:hover,
+#temperature:hover,
+#disk:hover,
+#clock:hover,
+#battery:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
